@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Techtatva | Data Science & ML Hackathon</title>
+    <meta name="description"
+        content="Techtatva - The ultimate Data Science and Machine Learning Hackathon. Join us for a journey from raw data to intelligent ML models!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Background Canvas for Particles -->
+    <canvas id="bgCanvas"></canvas>
+
+    <!-- HUD Overlay -->
+    <div class="hud-overlay">
+        <div class="hud-corner top-left"></div>
+        <div class="hud-corner top-right"></div>
+        <div class="hud-corner bottom-left"></div>
+        <div class="hud-corner bottom-right"></div>
+        <div class="hud-line top"></div>
+        <div class="hud-line bottom"></div>
+        <div class="hud-scanline"></div>
+        <div class="vignette"></div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="holoscreen">
+        <!-- Terminal Interface -->
+        <div class="terminal-interface" id="terminal">
+            <div class="terminal-output" id="output"></div>
+            <div class="input-line" id="inputLine" style="display: none;">
+                <span class="prompt">guest@techtatva:~$</span>
+                <input type="text" id="userInput" class="terminal-input" autocomplete="off" autofocus>
+                <span class="cursor"></span>
+            </div>
+        </div>
+
+        <!-- Content Sections (Hidden by default) -->
+        <div class="content-sections" id="contentSections" style="display: none;">
+            <!-- Event Flow Section -->
+            <section class="section" id="event_flow">
+                <div class="section-header">
+                    <div class="header-title">
+                        <span class="dir-icon">⚡</span>
+                        <span class="glitch-text-sm">/EVENT_FLOW</span>
+                    </div>
+                    <button class="back-btn" onclick="goBack()">
+                        <span class="btn-text">RETURN</span>
+                        <span class="btn-bg"></span>
+                    </button>
+                </div>
+                <div class="section-content">
+                    <h2 class="neon-title">HACKATHON_PROTOCOL</h2>
+
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-marker round1"></div>
+                            <div class="timeline-content glass-panel">
+                                <h3><span class="phase-tag">PHASE_01</span> Data Preparation</h3>
+                                <p class="duration">⏱️ T-MINUS 1.5 HOURS</p>
+                                <ul>
+                                    <li>📊 Dataset Initialization & Cleaning</li>
+                                    <li>🧹 Noise Reduction & Transformation</li>
+                                    <li>🏆 Perk Unlocked: "Supervisor Assist"</li>
+                                    <li>✅ Status: Non-Elimination Round</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-marker round2"></div>
+                            <div class="timeline-content glass-panel">
+                                <h3><span class="phase-tag">PHASE_02</span> Insight Generation</h3>
+                                <p class="duration">⏱️ T-MINUS 1.5 HOURS + EVAL</p>
+                                <ul>
+                                    <li>📈 Advanced Analytics & Visualization</li>
+                                    <li>📊 Dashboard Synthesis</li>
+                                    <li>🔍 Pattern Recognition</li>
+                                    <li>⚡ Elimination: Top 50% Advance</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-marker round3"></div>
+                            <div class="timeline-content glass-panel">
+                                <h3><span class="phase-tag">PHASE_03</span> Model Development</h3>
+                                <p class="duration">⏱️ T-MINUS 3.0 HOURS</p>
+                                <ul>
+                                    <li>🤖 Neural Network Training</li>
+                                    <li>🧠 Algorithm Optimization</li>
+                                    <li>🎤 Final Defense</li>
+                                    <li>🏅 Reward: ₹10,000 Prize Pool</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Info Section -->
+            <section class="section" id="info">
+                <div class="section-header">
+                    <div class="header-title">
+                        <span class="dir-icon">ℹ️</span>
+                        <span class="glitch-text-sm">/INFO_DATA</span>
+                    </div>
+                    <button class="back-btn" onclick="goBack()">
+                        <span class="btn-text">RETURN</span>
+                        <span class="btn-bg"></span>
+                    </button>
+                </div>
+                <div class="section-content">
+                    <h2 class="neon-title">SYSTEM_OVERVIEW</h2>
+                    <p class="intro-text glass-panel">
+                        Initiating <span class="highlight">Techtatva</span> sequence...<br>
+                        Target: <span class="highlight">Data Science</span> & <span class="highlight">Machine
+                            Learning</span> excellence.<br>
+                        Mission: Transform raw data into intelligent systems.
+                    </p>
+
+                    <div class="info-grid">
+                        <div class="info-card glass-panel">
+                            <div class="card-icon">🎯</div>
+                            <h3>CATEGORY</h3>
+                            <p>DS & ML Hackathon</p>
+                        </div>
+                        <div class="info-card glass-panel">
+                            <div class="card-icon">🔄</div>
+                            <h3>ROUNDS</h3>
+                            <p>3 Phases</p>
+                        </div>
+                        <div class="info-card glass-panel">
+                            <div class="card-icon">💰</div>
+                            <h3>BOUNTY</h3>
+                            <p>₹10,000</p>
+                        </div>
+                        <div class="info-card glass-panel">
+                            <div class="card-icon">👥</div>
+                            <h3>UNIT_SIZE</h3>
+                            <p>2-4 Operatives</p>
+                        </div>
+                        <div class="info-card glass-panel">
+                            <div class="card-icon">💳</div>
+                            <h3>ACCESS_FEE</h3>
+                            <p>₹200/Unit</p>
+                        </div>
+                        <div class="info-card glass-panel">
+                            <div class="card-icon">📅</div>
+                            <h3>T-ZERO</h3>
+                            <p>TBA</p>
+                        </div>
+                    </div>
+
+                    <h3 class="benefits-title">UPGRADE_MODULES</h3>
+                    <div class="benefits-list">
+                        <div class="benefit-item glass-panel">
+                            <span class="benefit-icon">💻</span>
+                            <div>
+                                <h4>Skill_Acquisition</h4>
+                                <p>Full-stack Data Science lifecycle experience</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item glass-panel">
+                            <span class="benefit-icon">🧠</span>
+                            <div>
+                                <h4>Neural_Reinforcement</h4>
+                                <p>Apply core academic algorithms</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item glass-panel">
+                            <span class="benefit-icon">⚡</span>
+                            <div>
+                                <h4>Pressure_Testing</h4>
+                                <p>Critical thinking under time constraints</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contacts Section -->
+            <section class="section" id="contacts">
+                <div class="section-header">
+                    <div class="header-title">
+                        <span class="dir-icon">📡</span>
+                        <span class="glitch-text-sm">/COMMS_LINK</span>
+                    </div>
+                    <button class="back-btn" onclick="goBack()">
+                        <span class="btn-text">RETURN</span>
+                        <span class="btn-bg"></span>
+                    </button>
+                </div>
+                <div class="section-content">
+                    <h2 class="neon-title">ESTABLISH_CONNECTION</h2>
+
+                    <div class="contact-grid">
+                        <div class="contact-card glass-panel">
+                            <div class="contact-icon">📧</div>
+                            <h3>UPLINK</h3>
+                            <a href="mailto:techtatva@college.edu">techtatva@college.edu</a>
+                        </div>
+                        <div class="contact-card glass-panel">
+                            <div class="contact-icon">📱</div>
+                            <h3>SIGNAL</h3>
+                            <p>+91 XXXXX XXXXX</p>
+                        </div>
+                        <div class="contact-card glass-panel">
+                            <div class="contact-icon">📍</div>
+                            <h3>COORDINATES</h3>
+                            <p>To Be Announced</p>
+                        </div>
+                    </div>
+
+                    <h3 class="social-title">NETWORK_NODES</h3>
+                    <div class="social-links">
+                        <a href="#" class="social-btn instagram">
+                            <span>INSTAGRAM</span>
+                        </a>
+                        <a href="#" class="social-btn linkedin">
+                            <span>LINKEDIN</span>
+                        </a>
+                        <a href="#" class="social-btn twitter">
+                            <span>TWITTER</span>
+                        </a>
+                        <a href="#" class="social-btn discord">
+                            <span>DISCORD</span>
+                        </a>
+                    </div>
+
+                    <div class="register-cta glass-panel">
+                        <h3>READY_TO_DEPLOY?</h3>
+                        <a href="#" class="register-btn">INITIALIZE_REGISTRATION</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Theme Section -->
+            <section class="section" id="theme">
+                <div class="section-header">
+                    <div class="header-title">
+                        <span class="dir-icon">🌌</span>
+                        <span class="glitch-text-sm">/CORE_THEME</span>
+                    </div>
+                    <button class="back-btn" onclick="goBack()">
+                        <span class="btn-text">RETURN</span>
+                        <span class="btn-bg"></span>
+                    </button>
+                </div>
+                <div class="section-content">
+                    <h2 class="neon-title">PURSUIT_OF_EXCELLENCE</h2>
+
+                    <div class="theme-hero glass-panel">
+                        <div class="theme-text">
+                            <p class="tagline">FROM_RAW_DATA >> TO_INTELLIGENT_SYSTEMS</p>
+                            <p class="description">
+                                Techtatva challenges your analytical subroutines.
+                                Hone your technical skills. Apply theoretical knowledge.
+                                Compete for the ultimate prize.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="tech-stack">
+                        <h3>🛠️ REQUIRED_STACK</h3>
+                        <div class="tech-grid">
+                            <div class="tech-item">PYTHON</div>
+                            <div class="tech-item">PANDAS</div>
+                            <div class="tech-item">NUMPY</div>
+                            <div class="tech-item">SCIKIT-LEARN</div>
+                            <div class="tech-item">TENSORFLOW</div>
+                            <div class="tech-item">MATPLOTLIB</div>
+                            <div class="tech-item">SEABORN</div>
+                            <div class="tech-item">JUPYTER</div>
+                        </div>
+                    </div>
+
+                    <div class="challenge-areas">
+                        <h3>🎯 TARGET_SECTORS</h3>
+                        <div class="area-grid">
+                            <div class="area-card glass-panel">
+                                <span class="area-number">01</span>
+                                <h4>CLEANING</h4>
+                                <p>Data sanitization protocols</p>
+                            </div>
+                            <div class="area-card glass-panel">
+                                <span class="area-number">02</span>
+                                <h4>VISUALIZATION</h4>
+                                <p>Visual data representation</p>
+                            </div>
+                            <div class="area-card glass-panel">
+                                <span class="area-number">03</span>
+                                <h4>MODELING</h4>
+                                <p>ML system architecture</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
